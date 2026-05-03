@@ -1,0 +1,696 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il doping nello sport</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaf6ff;
+    color: #0f172a;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.slide {
+    display: none;
+    min-height: 100vh;
+    height: auto;
+    padding: 50px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+.container {
+    display: flex;
+    gap: 40px;
+    min-height: calc(100vh - 160px);
+    align-items: center;
+}
+
+.text {
+    flex: 1;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.text ul {
+    padding-left: 20px;
+}
+
+.text li {
+    margin-bottom: 10px;
+}
+
+.highlight {
+    color: #0284c7;
+    font-weight: bold;
+}
+
+.image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-card {
+    width: min(100%, 520px);
+    min-height: 360px;
+    border-radius: 16px;
+    border: 2px solid #38bdf8;
+    background: radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 35%), #f8fcff;
+    box-shadow: 0 10px 30px rgba(14,116,144,0.18);
+    padding: 28px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+}
+
+.visual-icon {
+    font-size: 72px;
+    line-height: 1;
+}
+
+.visual-title {
+    font-size: 30px;
+    font-weight: bold;
+    color: #075985;
+}
+
+.visual-text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #334155;
+}
+
+.warning-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #38bdf8;
+    border-left: 8px solid #0284c7;
+    background: rgba(56,189,248,0.14);
+    border-radius: 10px;
+}
+
+.example-box {
+    background: rgba(255,255,255,0.72);
+    border: 2px solid #7dd3fc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.center {
+    text-align: center;
+}
+
+.hero-symbol {
+    margin: 35px auto 0;
+    width: min(70vw, 620px);
+    min-height: 240px;
+    border-radius: 18px;
+    border: 2px solid #38bdf8;
+    background: radial-gradient(circle at center, rgba(56,189,248,0.22), rgba(248,252,255,0.95) 65%);
+    box-shadow: 0 10px 30px rgba(14,116,144,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.hero-symbol span {
+    font-size: 70px;
+}
+
+.nav {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    background: #38bdf8;
+    border: 2px solid #0284c7;
+    color: #075985;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+.menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.menu button {
+    font-size: 22px;
+    background: #38bdf8;
+    color: #075985;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.menu-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: #f8fcff;
+    border: 2px solid #38bdf8;
+    border-radius: 12px;
+    padding: 10px;
+    min-width: 250px;
+}
+
+.menu-content a {
+    display: block;
+    color: #334155;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.menu-content a:hover {
+    background: #dbeafe;
+    color: #0f172a;
+}
+
+a {
+    color: #0284c7;
+}
+
+.visual-icon {
+    display: none;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: #075985;
+    margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+    .slide {
+        padding: 34px 22px 90px;
+    }
+
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+    }
+
+    .image {
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .text {
+        font-size: 16px;
+    }
+
+    .hero-symbol span {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <div class="menu">
+        <button onclick="toggleMenu()">☰</button>
+        <div class="menu-content" id="menuContent">
+            <a href="https://www.wada-ama.org/" target="_blank">Fonte: WADA</a>
+            <a href="https://www.nadoitalia.it/" target="_blank">Fonte: NADO Italia</a>
+            <a href="https://www.salute.gov.it/" target="_blank">Fonte: Ministero della Salute</a>
+            <a href="https://www.coni.it/" target="_blank">Fonte: CONI</a>        </div>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+        <div class="center">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h1 style="font-size: 52px; margin-bottom: 10px;">Il doping nello sport</h1>
+
+                <p style="font-size: 22px; color: #334155; margin-bottom: 10px;">
+                    Uno dei problemi più seri dello sport di oggi
+                </p>
+
+                <p style="font-size: 18px; line-height: 1.6; color: #475569;">
+                    Alla base del doping c'è spesso la voglia di ottenere risultati sempre migliori,
+                    superando i limiti naturali del corpo. Nelle competizioni moderne, dove la pressione
+                    per vincere è molto alta, alcuni atleti possono ricorrere a mezzi non etici pur di avere successo.
+                </p>
+
+                <div class="warning-box">
+                    <strong>Tesi principale:</strong>
+                    il doping non è una scorciatoia sicura, ma un rischio per la salute e per i valori dello sport.
+                </div>
+
+                <p style="margin-top: 15px; font-size: 16px; color: #64748b;">
+                    Salute • Etica • Fair play • Prevenzione
+                </p>
+            </div>
+</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <h1>Il problema</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Il <span class="highlight">doping</span> è l'uso di sostanze o metodi vietati per migliorare
+                    artificialmente la prestazione sportiva. Può aumentare forza, resistenza, velocità o recupero,
+                    ma lo fa superando in modo pericoloso i limiti naturali del corpo.
+                </p>
+
+                <p>
+                    Questo fenomeno nasce spesso da una mentalità sbagliata: l'idea che il risultato conti più
+                    della salute, della correttezza e del percorso fatto per raggiungerlo.
+                </p>
+
+                <ul>
+                    <li><span class="highlight">Voglia di vincere</span>: desiderio di ottenere successo a tutti i costi.</li>
+                    <li><span class="highlight">Pressione esterna</span>: aspettative di pubblico, squadra, allenatori o sponsor.</li>
+                    <li><span class="highlight">Risultati immediati</span>: ricerca di una crescita rapida senza rispettare i tempi del corpo.</li>
+                </ul>
+
+                <p>
+                    Per questo il doping è uno dei temi più delicati dello sport contemporaneo: riguarda gli atleti,
+                    ma anche l'immagine stessa della competizione sportiva.
+                </p>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">🎯</div><div class="visual-title">Vincere a tutti i costi</div>
+                    <div class="visual-text">
+                        Quando la vittoria diventa l'unico obiettivo, il limite tra ambizione e rischio può scomparire.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <h1>Doping e uguaglianza</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Dal punto di vista sportivo, il doping rovina il <span class="highlight">principio di uguaglianza</span>
+                    tra gli atleti. Lo sport dovrebbe basarsi sull'impegno, sull'allenamento e sulla costanza,
+                    non sull'uso di sostanze proibite.
+                </p>
+
+                <p>
+                    Chi usa il doping crea un vantaggio ingiusto rispetto agli avversari. In questo modo la gara
+                    perde significato, perché non vince necessariamente chi si è allenato meglio o ha più talento,
+                    ma chi ha scelto una scorciatoia vietata.
+                </p>
+
+                <p>
+                    Il problema quindi non è solo fisico, ma anche <span class="highlight">etico</span>:
+                    il doping va contro i veri valori dello sport.
+                </p>
+
+                <ul>
+                    <li>Rende la competizione meno leale.</li>
+                    <li>Danneggia la fiducia del pubblico.</li>
+                    <li>Svaluta il sacrificio degli atleti corretti.</li>
+                    <li>Trasforma il successo in un risultato artificiale.</li>
+                </ul>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">🤝</div><div class="visual-title">Fair play</div>
+                    <div class="visual-text">
+                        Una vittoria ha valore solo se nasce da regole uguali per tutti e da un impegno reale.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <h1>Evoluzione del doping</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Con il passare del tempo, il doping si è sviluppato insieme alla scienza.
+                    In passato venivano usate sostanze più semplici, mentre oggi esistono metodi molto più complessi,
+                    capaci di migliorare forza, resistenza e recupero.
+                </p>
+
+                <p>
+                    Alcuni esempi di sostanze o metodi dopanti sono:
+                </p>
+
+                <ul>
+                    <li><span class="highlight">Steroidi anabolizzanti</span>: possono aumentare la massa muscolare.</li>
+                    <li><span class="highlight">EPO</span>: può migliorare la resistenza aumentando il trasporto di ossigeno.</li>
+                    <li><span class="highlight">Stimolanti</span>: possono ridurre temporaneamente la sensazione di fatica.</li>
+                    <li><span class="highlight">Doping ematico</span>: modifica artificialmente alcune capacità del sangue.</li>
+                </ul>
+
+                <p>
+                    Proprio perché le tecniche sono cambiate, sono stati introdotti controlli antidoping sempre più rigidi,
+                    utili non solo a punire, ma anche a prevenire comportamenti pericolosi.
+                </p>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">🧪</div><div class="visual-title">Scienza e rischio</div>
+                    <div class="visual-text">
+                        Il progresso scientifico può aiutare lo sport, ma se usato male può diventare uno strumento di abuso.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+        <h1>Effetti sulla salute</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Spesso non si riflette abbastanza sugli effetti del doping sulla salute. L'uso di sostanze dopanti
+                    può causare danni gravi al cuore, al fegato e ai reni.
+                </p>
+
+                <p>
+                    Inoltre, il doping può alterare l'equilibrio ormonale e provocare problemi che si manifestano
+                    anche molti anni dopo. Questo dimostra che non si tratta di una scorciatoia sicura,
+                    ma di un rischio concreto per la vita dell'atleta.
+                </p>
+
+                <ul>
+                    <li><span class="highlight">Cuore</span>: maggiore rischio di pressione alta, aritmie e infarto.</li>
+                    <li><span class="highlight">Fegato e reni</span>: possibile sovraccarico e danni a lungo termine.</li>
+                    <li><span class="highlight">Sistema ormonale</span>: squilibri che possono influenzare tutto il corpo.</li>
+                    <li><span class="highlight">Mente</span>: dipendenza psicologica, ansia, aggressività o depressione.</li>
+                </ul>
+
+                <p>
+                    La prestazione sportiva dovrebbe migliorare il benessere della persona, non distruggerlo.
+                </p>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">❤</div><div class="visual-title">Il corpo paga il prezzo</div>
+                    <div class="visual-text">
+                        Un miglioramento temporaneo può lasciare conseguenze permanenti sulla salute fisica e mentale.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+        <h1>Il caso del body-building</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Il <span class="highlight">body-building</span> rappresenta un esempio estremo di questa mentalità.
+                    In alcuni casi la ricerca del corpo perfetto porta a superare ogni limite naturale.
+                </p>
+
+                <p>
+                    Il corpo viene modificato artificialmente e i danni alla salute rischiano di essere considerati
+                    quasi normali. Questa visione è pericolosa, perché trasforma l'aspetto fisico in un obiettivo
+                    più importante della salute stessa.
+                </p>
+
+                <p>
+                    Naturalmente non tutto il body-building è doping: allenamento, alimentazione e disciplina possono essere sani.
+                    Il problema nasce quando il desiderio di risultati estremi porta all'uso di sostanze vietate
+                    o non controllate.
+                </p>
+
+                <ul>
+                    <li>Ricerca eccessiva del corpo perfetto.</li>
+                    <li>Normalizzazione del rischio.</li>
+                    <li>Pressione estetica e confronto continuo.</li>
+                    <li>Possibile uso di prodotti senza controllo medico.</li>
+                </ul>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">🏋</div><div class="visual-title">Limite naturale</div>
+                    <div class="visual-text">
+                        Il corpo non dovrebbe essere trattato come una macchina da modificare a qualsiasi costo.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide">
+        <h1>Controlli antidoping</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Per contrastare il doping esistono controlli antidoping sempre più rigidi. Gli atleti possono essere
+                    sottoposti ad analisi durante le competizioni o anche fuori gara.
+                </p>
+
+                <p>
+                    Questi controlli hanno due funzioni principali:
+                </p>
+
+                <ul>
+                    <li><span class="highlight">Punire</span> chi viola le regole e ottiene vantaggi ingiusti.</li>
+                    <li><span class="highlight">Prevenire</span> comportamenti pericolosi prima che diventino normali.</li>
+                </ul>
+
+                <p>
+                    Le conseguenze possono essere molto pesanti: squalifiche, perdita di medaglie, danni economici
+                    e perdita di reputazione. Tuttavia, il controllo da solo non basta: serve anche educazione.
+                </p>
+
+                <p>
+                    Combattere il doping significa aiutare gli atleti a capire che rispettare il proprio corpo
+                    è più importante di qualsiasi risultato immediato.
+                </p>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">📋</div><div class="visual-title">Regole e prevenzione</div>
+                    <div class="visual-text">
+                        Le sanzioni servono, ma la cultura sportiva nasce soprattutto dall'educazione.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide">
+        <h1>Attività pratica</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    Leggi la situazione e scegli il comportamento più corretto.
+                </p>
+
+                <div class="example-box">
+                    <strong>Situazione:</strong><br><br>
+                    Un atleta riceve da un conoscente alcune pillole per recuperare più velocemente dopo gli allenamenti.
+                    Il prodotto non ha confezione chiara, non è stato consigliato da un medico e promette risultati immediati.
+                </div>
+
+                <div style="margin-top:20px;">
+                    <p><span class="highlight">Cosa dovrebbe fare l'atleta?</span></p>
+
+                    <button class="quiz-option" onclick="rispondiQuiz(false)">
+                        Assumerle, perché potrebbero migliorare il recupero
+                    </button>
+
+                    <button class="quiz-option" onclick="rispondiQuiz(true)">
+                        Non assumerle e chiedere consiglio a un medico o a personale qualificato
+                    </button>
+
+                    <button class="quiz-option" onclick="rispondiQuiz(false)">
+                        Assumerne solo una piccola dose per ridurre il rischio
+                    </button>
+
+                    <p id="risultatoQuiz" style="margin-top:15px;"></p>
+                </div>
+
+                <h2 style="margin-top:20px;">Pillola di sicurezza</h2>
+
+                <p>
+                    Prima di assumere integratori, farmaci o prodotti per la prestazione, bisogna verificare sempre
+                    origine, composizione e indicazioni mediche. Un prodotto non controllato può contenere sostanze vietate
+                    o pericolose.
+                </p>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">🔎</div><div class="visual-title">Verificare prima</div>
+                    <div class="visual-text">
+                        Chiedere informazioni non è debolezza: è responsabilità verso se stessi e verso lo sport.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide">
+        <h1>Conclusione</h1>
+
+        <div class="container">
+            <div class="text">
+                <p>
+                    In conclusione, il doping nasce da un'idea sbagliata di sport e di successo.
+                    La vittoria non dovrebbe mai valere più della salute, della dignità e del rispetto delle regole.
+                </p>
+
+                <p>
+                    Combattere il doping significa non solo aumentare i controlli, ma anche educare gli atleti
+                    al rispetto del proprio corpo. Solo così lo sport può rimanere un'esperienza positiva e formativa,
+                    invece di trasformarsi in un pericolo per la salute.
+                </p>
+
+                <ul>
+                    <li><span class="highlight">Allenamento</span> al posto delle scorciatoie.</li>
+                    <li><span class="highlight">Salute</span> prima dell'apparenza e del risultato.</li>
+                    <li><span class="highlight">Regole</span> come base della competizione.</li>
+                    <li><span class="highlight">Educazione</span> per prevenire scelte pericolose.</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>Messaggio finale:</strong>
+                    uno sport pulito è uno sport in cui il risultato appartiene davvero all'atleta.
+                </div>
+            </div>
+
+            <div class="image">
+                <div class="visual-card">
+                    <div class="visual-icon">🏆</div><div class="visual-title">Sport pulito</div>
+                    <div class="visual-text">
+                        La prestazione migliore è quella ottenuta senza inganni e senza mettere a rischio se stessi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">←</button>
+        <button onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+    let current = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(i) {
+        slides[current].classList.remove("active");
+        current = (i + slides.length) % slides.length;
+        slides[current].classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextSlide() {
+        showSlide(current + 1);
+    }
+
+    function prevSlide() {
+        showSlide(current - 1);
+    }
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+    });
+    </script>
+
+    <script>
+    function toggleMenu() {
+        const menu = document.getElementById("menuContent");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+    </script>
+
+    <script>
+    function rispondiQuiz(corretta) {
+        const risultato = document.getElementById("risultatoQuiz");
+
+        if (corretta) {
+            risultato.innerHTML = "<span style='color:#0284c7;'>✔ Risposta corretta: non bisogna assumere prodotti non verificati. È meglio chiedere a un medico o a personale qualificato.</span>";
+        } else {
+            risultato.innerHTML = "<span style='color:#f87171;'>⚠ Risposta rischiosa: assumere sostanze sconosciute può essere pericoloso e può violare le regole antidoping.</span>";
+        }
+    }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
